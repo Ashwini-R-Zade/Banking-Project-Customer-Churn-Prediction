@@ -1,22 +1,22 @@
-
-# Gold Data
+# Source Code – Banking Customer Churn Prediction
 
 ## Overview
 
-This folder represents the curated Gold-layer datasets prepared for business intelligence and machine learning.
+This folder contains reusable Python modules developed for the Banking Customer Churn Prediction platform.
 
-## Gold Dataset Components
+## Components
 
-- Customer 360
-- Customer analytics
-- Revenue analysis
-- Customer engagement
-- Churn prediction features
+- Data Processing
+- Feature Engineering
+- Machine Learning Models
+
+## Technology Stack
+
+- Python
+- PySpark
+- SQL
+- PySpark MLlib
 
 ## Purpose
 
-Provide business-ready datasets for Power BI dashboards, customer analytics and machine learning workflows.
-
-## Note
-
-The actual Gold datasets will be added after checking their size and data privacy requirements.
+Organise reusable code into modular components to improve maintainability, reusability and project organisation.
