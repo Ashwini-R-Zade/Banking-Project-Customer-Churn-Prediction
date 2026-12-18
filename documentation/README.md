@@ -1,47 +1,66 @@
-# Project Overview
+# Project Methodology
 
-## 1. Project Title
+## 1. Introduction
 
-Banking Customer Churn Prediction and Retention Analytics Platform
+This project follows a structured data engineering and machine learning methodology to develop a customer churn prediction platform.
 
-## 2. Introduction
+## 2. Data Ingestion
 
-This project demonstrates an end-to-end data engineering and machine learning platform designed to analyse customer behaviour and predict potential customer churn.
+Source datasets include:
 
-The solution integrates multiple datasets through a cloud-based data pipeline and transforms them into analytical datasets for reporting and predictive modelling.
+- Customers
+- Billing Transactions
+- Usage Events
+- Support Tickets
+- Churn Labels
 
-## 3. Business Problem
+Azure Data Factory is used for data ingestion, with Azure Data Lake Storage Gen2 serving as the central data lake.
 
-Customer churn can negatively affect banking revenue, customer relationships and long-term business growth.
+## 3. Data Processing
 
-Financial institutions need data-driven approaches to identify customers who may discontinue their services and understand the behavioural patterns associated with churn.
+Data is processed using Azure Databricks and PySpark.
 
-## 4. Project Objectives
+The Medallion Architecture is implemented through three layers:
 
-- Integrate multiple customer-related datasets.
-- Build a scalable data processing pipeline.
-- Implement Bronze, Silver and Gold data layers.
-- Develop customer-level analytical features.
-- Train and evaluate machine learning classification models.
-- Build Power BI dashboards for business insights.
+### Bronze Layer
+- Store raw ingested data.
+- Preserve source records.
 
-## 5. Technology Stack
+### Silver Layer
+- Clean and standardise data.
+- Handle missing values and duplicates.
+- Apply validation rules.
+- Support incremental processing.
 
-- Azure Data Factory
-- Azure Data Lake Storage Gen2
-- Azure Databricks
-- PySpark
-- Delta Lake
-- Apache Airflow
-- Docker Compose
-- PySpark MLlib
-- Power BI
-- Python and SQL
+### Gold Layer
+- Integrate customer-level information.
+- Prepare Customer 360 datasets.
+- Create analytical datasets for reporting and machine learning.
 
-## 6. Expected Outcome
+## 4. Feature Engineering
 
-The project aims to demonstrate how cloud data engineering, customer analytics and machine learning can work together to support banking customer retention decisions.
+Customer-level features are developed to represent revenue, engagement, support interactions and loyalty.
 
-## 7. Project Scope
+Examples include RevenuePerDay, RevenuePerLogin, TicketsPerLogin, ComplaintRatio and EngagementScore.
 
-The implementation covers data ingestion, data transformation, data quality, feature engineering, model evaluation and business intelligence reporting.
+## 5. Machine Learning
+
+The following classification algorithms are evaluated:
+
+- Decision Tree
+- Random Forest
+- Logistic Regression
+
+The models are evaluated using accuracy, precision, recall and F1 score.
+
+## 6. Business Intelligence
+
+Power BI is used to visualise customer behaviour, revenue patterns, engagement and churn-related insights.
+
+## 7. Workflow Orchestration
+
+Apache Airflow and Docker Compose support the organisation and orchestration of pipeline workflows.
+
+## 8. Methodology Outcome
+
+The methodology provides a structured approach to transforming source data into business-ready datasets and predictive customer analytics.
