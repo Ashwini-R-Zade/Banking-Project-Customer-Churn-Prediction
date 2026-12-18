@@ -1,66 +1,89 @@
-# Project Methodology
 
-## 1. Introduction
+# Data Dictionary
 
-This project follows a structured data engineering and machine learning methodology to develop a customer churn prediction platform.
+## 1. Overview
 
-## 2. Data Ingestion
+This document describes the datasets used in the Banking Customer Churn Prediction project.
 
-Source datasets include:
+## 2. Source Datasets
 
-- Customers
-- Billing Transactions
-- Usage Events
-- Support Tickets
-- Churn Labels
+| Dataset | Description | Records |
+|---|---|---:|
+| Customers | Customer demographic and profile information | 100,000 |
+| Billing | Customer billing transactions | 300,000 |
+| Usage Events | Customer usage and activity records | 500,000 |
+| Support Tickets | Customer support interactions | 200,000 |
+| Churn Labels | Customer churn classification labels | 100,000 |
 
-Azure Data Factory is used for data ingestion, with Azure Data Lake Storage Gen2 serving as the central data lake.
+*Record counts refer to the project datasets.*
 
-## 3. Data Processing
+## 3. Customer Dataset
 
-Data is processed using Azure Databricks and PySpark.
+Contains customer-level information used for customer analytics and integration.
 
-The Medallion Architecture is implemented through three layers:
+Potential attributes include:
+- CustomerID
+- Customer demographics
+- Customer profile information
+- Customer status
 
-### Bronze Layer
-- Store raw ingested data.
-- Preserve source records.
+## 4. Billing Dataset
 
-### Silver Layer
-- Clean and standardise data.
-- Handle missing values and duplicates.
-- Apply validation rules.
-- Support incremental processing.
+Contains customer billing and transaction-related information.
 
-### Gold Layer
-- Integrate customer-level information.
-- Prepare Customer 360 datasets.
-- Create analytical datasets for reporting and machine learning.
+Potential attributes include:
+- CustomerID
+- Transaction information
+- Revenue
+- Billing dates
 
-## 4. Feature Engineering
+## 5. Usage Events Dataset
 
-Customer-level features are developed to represent revenue, engagement, support interactions and loyalty.
+Contains customer activity and engagement information.
 
-Examples include RevenuePerDay, RevenuePerLogin, TicketsPerLogin, ComplaintRatio and EngagementScore.
+Potential attributes include:
+- CustomerID
+- Usage events
+- Login activity
+- Activity dates
 
-## 5. Machine Learning
+## 6. Support Tickets Dataset
 
-The following classification algorithms are evaluated:
+Contains customer support interaction information.
 
-- Decision Tree
-- Random Forest
-- Logistic Regression
+Potential attributes include:
+- CustomerID
+- Ticket information
+- Complaint details
+- Support activity
 
-The models are evaluated using accuracy, precision, recall and F1 score.
+## 7. Churn Labels Dataset
 
-## 6. Business Intelligence
+Contains customer churn classification information.
 
-Power BI is used to visualise customer behaviour, revenue patterns, engagement and churn-related insights.
+Potential attributes include:
+- CustomerID
+- Churn
 
-## 7. Workflow Orchestration
+## 8. Engineered Features
 
-Apache Airflow and Docker Compose support the organisation and orchestration of pipeline workflows.
+| Feature | Description |
+|---|---|
+| RevenuePerDay | Revenue relative to days |
+| RevenuePerLogin | Revenue relative to login activity |
+| TicketsPerLogin | Support tickets relative to logins |
+| ComplaintRatio | Complaint-related ratio |
+| EngagementScore | Customer engagement measure |
+| CustomerHealth | Customer health indicator |
+| LoyaltyScore | Customer loyalty indicator |
 
-## 8. Methodology Outcome
+## 9. Data Governance
 
-The methodology provides a structured approach to transforming source data into business-ready datasets and predictive customer analytics.
+- Protect personally identifiable information.
+- Do not publish confidential customer records.
+- Use anonymised or synthetic data for public demonstrations.
+- Validate data types and schemas before processing.
+
+## 10. Important Note
+
+The listed attribute names are descriptive examples. Exact source column names and data types should be documented after validating the actual dataset schemas.
