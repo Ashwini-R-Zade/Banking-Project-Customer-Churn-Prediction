@@ -1,40 +1,27 @@
-# Apache Airflow – Workflow Orchestration
+
+# Airflow Plugins
 
 ## Overview
 
-This folder contains the Apache Airflow orchestration components for the Banking Customer Churn Prediction project.
+This folder is reserved for custom Apache Airflow plugins and reusable components for the Banking Customer Churn Prediction project.
 
-Apache Airflow is used to organise and manage data pipeline workflows.
+## Purpose
 
-## Technology Stack
+Custom plugins may be used to extend Airflow functionality and support reusable workflow components.
 
-- Apache Airflow
+## Planned Components
+
+- Custom operators
+- Custom hooks
+- Reusable workflow utilities
+- Supporting Python modules
+
+## Technology
+
 - Python
-- Docker Compose
-- Azure Databricks
-- PySpark
+- Apache Airflow
 
-## Workflow Responsibilities
+## Note
 
-- Define pipeline workflows using DAGs.
-- Manage task dependencies.
-- Support scheduled workflow execution.
-- Monitor task status and execution logs.
-- Configure retries and failure handling.
+Custom plugin implementations will be added as required during project development.
 
-## Folder Structure
-
-```text
-airflow/
-├── README.md
-├── dags/
-│   └── .gitkeep
-└── plugins/
-    └── .gitkeep
-```
-
-## Implementation
-
-Airflow DAG files, configuration and supporting orchestration code will be maintained in this directory.
-
-**Note:** This folder documents the orchestration design. Actual execution and scheduling should be verified against the implemented DAGs.
